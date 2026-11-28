@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Live status, resource usage, uptime and incident history for plugged.host.">
-  <meta name="theme-color" content="#0b0d10">
+  <meta name="theme-color" content="#0b0c0e">
   <meta name="status-origin" content="https://panel.plugged.host">
   <title>System status — plugged.host</title>
-  <link rel="icon" href="/assets/plugged.host-96-v3.png" type="image/png">
+  <link rel="icon" href="/assets/brand/plugged-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/plugged-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/brand/plugged-apple-touch.png">
   <link rel="alternate" type="application/rss+xml" title="plugged.host incidents" href="/feed.xml">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/status.v5.css">
+  <link rel="stylesheet" href="/assets/status.v6.css">
   <script src="/assets/status.v8.js" defer></script>
 </head>
 <body>
@@ -20,8 +22,9 @@
   <header class="topbar">
     <nav class="nav shell" aria-label="Primary">
       <a class="brand" href="https://plugged.host" aria-label="plugged.host home">
-        <img src="/assets/plugged.host-96-v3.png" alt="" width="32" height="32">
-        <span>plugged<em>.</em>host <span class="suffix">/ status</span></span>
+        <img class="logo-dark" src="/assets/brand/plugged-logo-on-ink.svg" alt="" width="133" height="24">
+        <img class="logo-light" src="/assets/brand/plugged-logo.svg" alt="" width="133" height="24">
+        <span class="suffix">Status</span>
       </a>
       <div class="nav-actions">
         <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme">
@@ -107,12 +110,12 @@
 
   <footer class="footer">
     <div class="shell">
-      <span>© <span data-year>2026</span> plugged.host · run by noprofit.space<span data-release hidden></span></span>
+      <span>© <span data-year>2026</span> plugged.host · run by Zaleris<span data-release hidden></span></span>
       <nav class="footer-links" aria-label="Footer">
         <a href="https://plugged.host">plugged.host</a>
         <a href="/feed.xml">RSS</a>
-        <a href="https://noprofit.space/terms">Terms</a>
-        <a href="https://noprofit.space/privacy">Privacy</a>
+        <a href="https://zaleris.com/terms">Terms</a>
+        <a href="https://zaleris.com/privacy">Privacy</a>
         <a href="https://discord.gg/plugged-host-1502647500295635085">Discord</a>
         <a href="https://www.trustpilot.com/review/plugged.host">Trustpilot</a>
       </nav>

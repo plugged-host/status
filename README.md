@@ -5,8 +5,12 @@ that watches plugged.host from the outside, so the page keeps working when the p
 
 ## How it works
 
+- **Logos:** `assets/brand/` holds copies of the brand kit's files: the lockup in two cuts
+  (`plugged-logo-on-ink.svg` for the dark theme, `plugged-logo.svg` for light), `plugged-favicon.svg`, and
+  PNGs rasterised from them (96 px favicon, 180 px touch icon).
+  Never retype the wordmark; replace the files from the kit.
 - **The page:** `index.html` plus one compiled stylesheet (Tailwind CSS v4, `assets/status.src.css`
-  → `assets/status.v5.css`, committed). It reads `/data/current.json`, `history.json` and
+  → `assets/status.v6.css`, committed). It reads `/data/current.json`, `history.json` and
   `incidents.json` (and there is an RSS feed at `/feed.xml`).
 - **The Worker** `status-plugged` (`worker.js`, `monitor/`): a Cron Trigger runs every minute in a
   SQLite Durable Object (`StatusMonitor`). Each tick it probes the website and the panel's `/up`

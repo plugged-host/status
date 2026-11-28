@@ -1,7 +1,7 @@
 /* ==========================================================================
    status.plugged.host — Tailwind CSS v4 source
 
-   Compiled locally to the committed assets/status.v5.css (no host build step):
+   Compiled locally to the committed assets/status.v6.css (no host build step):
      export PATH="/root/.nvm/versions/node/v26.9.0/bin:$PATH"
      cd /var/www/plugged.host/status && npm install && npm run build:css
 
@@ -26,13 +26,15 @@
 
 /* ==========================================================================
    SHARED TOKEN LAYER · BEGIN
-   Byte-for-byte identical in html/assets/app.src.css and
-   status/assets/status.src.css: compare everything between the BEGIN and END
-   markers. It mirrors the panel theme
-   (pelican[dev]/plugins/plugged-host-theme-v2/resources/css/theme.css) in its
-   flat 2.1 form: royal-blue accent, obsidian surfaces, cards drawn as a fill
-   with no border, no shadows, no glows. The one gradient is the dark page
-   floor (#101319 -> #0b0d10), the same as the panel's .fi-body.
+   Identical in structure in the site's assets/app.src.css and the status
+   page's assets/status.src.css (values per brand): compare everything between
+   the BEGIN and END markers.
+   The colours are the plugged.host brand kit's (Socket blue #3a5bff as the accent
+   only, plain cool greys, the shared status colours), the same tokens as
+   the panel. Flat: cards drawn as a fill with no border, no shadows, no
+   glows. The one gradient is the dark page floor (#111315 -> #0b0c0e).
+   The token values differ per brand; the structure stays identical across
+   the site and status stylesheets of both brands.
    ========================================================================== */
 
 @font-face {
@@ -85,86 +87,90 @@
     --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    /* The panel's primary scale (Tailwind blue shifted one rung darker, so
-       primary-600 is the --phv2-accent fill). */
-    --color-primary-50:  #eff6ff;
-    --color-primary-100: #dbeafe;
-    --color-primary-200: #93c5fd;
-    --color-primary-300: #60a5fa;
-    --color-primary-400: #3b82f6;
-    --color-primary-500: #2563eb;
-    --color-primary-600: #1d4ed8;
-    --color-primary-700: #1e40af;
-    --color-primary-800: #1e3a8a;
-    --color-primary-900: #172554;
-    --color-primary-950: #0d1330;
+    /* The plugged.host brand kit's primary scale (Socket blue #3a5bff). */
+    --color-primary-50:  #eef3ff;
+    --color-primary-100: #dce6ff;
+    --color-primary-200: #bed0fe;
+    --color-primary-300: #95b2fd;
+    --color-primary-400: #688cfc;
+    --color-primary-500: #3a5bff;
+    --color-primary-600: #2449d8;
+    --color-primary-700: #113ab7;
+    --color-primary-800: #012d97;
+    --color-primary-900: #00256e;
+    --color-primary-950: #001b4c;
 
     /* One colour per status in the export's enum:
        operational | degraded | maintenance | partial_outage | major_outage
-       | offline | unknown. */
-    --color-status-operational:    #22c55e;
-    --color-status-degraded:       #f59e0b;
-    --color-status-maintenance:    #3b82f6;
-    --color-status-partial_outage: #f97316;
-    --color-status-major_outage:   #ef4444;
-    --color-status-offline:        #ef4444;
-    --color-status-unknown:        #71717a;
+       | offline | unknown. Success, warning and danger are the brand kits'
+       shared status colours (the same in Zaleris, plugged.host and
+       switched.cloud); maintenance is the accent, partial outage sits
+       between warning and danger. */
+    --color-status-operational:    #1fb57a;
+    --color-status-degraded:       #f2a93b;
+    --color-status-maintenance:    var(--info);
+    --color-status-partial_outage: #f2793b;
+    --color-status-major_outage:   #ef4565;
+    --color-status-offline:        #ef4565;
+    --color-status-unknown:        #777b7f;
 }
 
 /* Dark is the default, as in the panel; the theme toggle swaps in the light
    set below. Components only use the site tokens in the second block, never a
-   --phv2-* knob directly, so the light set has one list to redefine. */
+   --brand-* knob directly, so the light set has one list to redefine.
+   Neutrals are the brand kits' plain cool greys (ink), never tinted toward the
+   brand colour; the brand colour is the accent only. Socket blue (#3a5bff, 5.1:1 with white) fills; blue-400 (#688cfc) is the accent as text or a ring on dark. */
 :root,
 :root[data-theme="dark"] {
     color-scheme: dark;
 
-    /* Panel knobs, verbatim from theme.css. */
-    --phv2-accent: #1d4ed8;
-    --phv2-accent-hover: #1e40af;
-    --phv2-accent-bright: #3b82f6;
-    --phv2-accent-glow: #60a5fa;
-    --phv2-accent-soft: rgb(29 78 216 / 0.1);
-    --phv2-accent-tint: rgb(29 78 216 / 0.15);
-    --phv2-bg-top: #101319;
-    --phv2-bg-bottom: #0b0d10;
-    --phv2-sunken: rgb(15 17 22 / 0.5);
-    --phv2-dropdown: #181a1e;
-    --phv2-raise: rgb(255 255 255 / 0.05);
-    --phv2-raise-2: rgb(255 255 255 / 0.1);
-    --phv2-raise-3: rgb(255 255 255 / 0.15);
-    --phv2-hairline: rgb(255 255 255 / 0.05);
-    --phv2-text: #ffffff;
-    --phv2-text-nav: #d1d5db;
-    --phv2-text-muted: #9ca3af;
-    --phv2-text-faint: #71717a;
+    /* Panel knobs (the panel's --theme-* tokens). */
+    --brand-accent: #3a5bff;
+    --brand-accent-hover: #2449d8;
+    --brand-accent-bright: #688cfc;
+    --brand-accent-glow: #95b2fd;
+    --brand-accent-tint: rgb(58 91 255 / 0.15);
+    --brand-bg-top: #111315;
+    --brand-bg-bottom: #0b0c0e;
+    --brand-dropdown: #181a1c;
+    --brand-raise: rgb(255 255 255 / 0.05);
+    --brand-raise-2: rgb(255 255 255 / 0.1);
+    --brand-raise-3: rgb(255 255 255 / 0.15);
+    --brand-hairline: rgb(255 255 255 / 0.06);
+    --brand-text: #f8f9fa;
+    --brand-text-nav: #cbced1;
+    --brand-text-muted: #a2a5a9;
+    --brand-text-faint: #777b7f;
 
     /* Site tokens. */
-    --page: var(--phv2-bg-bottom);
-    --page-floor: linear-gradient(to bottom, var(--phv2-bg-top), var(--phv2-bg-bottom));
-    --bar: var(--phv2-bg-top);                /* the sticky top bar */
-    --surface: var(--phv2-raise);             /* cards: a fill, never a border too */
-    --surface-2: var(--phv2-raise-2);         /* secondary buttons, badges, active tab */
-    --surface-3: var(--phv2-raise-3);         /* secondary button hover */
-    --popover: var(--phv2-dropdown);          /* floating readouts */
-    --hairline: var(--phv2-hairline);         /* dividers between rows */
-    --track: var(--phv2-raise-2);             /* the empty part of a meter or bar */
-    --text: var(--phv2-text);
-    --text-nav: var(--phv2-text-nav);
-    --muted: var(--phv2-text-muted);
-    --faint: var(--phv2-text-faint);
-    --accent: var(--phv2-accent);             /* fills only */
-    --accent-hover: var(--phv2-accent-hover);
-    --accent-text: var(--phv2-accent-bright); /* the accent as text, links, rings */
-    --accent-tint: var(--phv2-accent-tint);   /* callout fill */
+    --page: var(--brand-bg-bottom);
+    --page-floor: linear-gradient(to bottom, var(--brand-bg-top), var(--brand-bg-bottom));
+    --bar: var(--brand-bg-bottom);              /* the sticky top bar */
+    --surface: var(--brand-raise);              /* cards: a fill, never a border too */
+    --surface-2: var(--brand-raise-2);          /* secondary buttons, badges, active tab */
+    --surface-3: var(--brand-raise-3);          /* secondary button hover */
+    --popover: var(--brand-dropdown);           /* floating readouts */
+    --hairline: var(--brand-hairline);          /* dividers between rows */
+    --track: var(--brand-raise-2);              /* the empty part of a meter or bar */
+    --text: var(--brand-text);
+    --text-nav: var(--brand-text-nav);
+    --muted: var(--brand-text-muted);
+    --faint: var(--brand-text-faint);
+    --accent: var(--brand-accent);              /* fills only */
+    --accent-hover: var(--brand-accent-hover);
+    --accent-text: var(--brand-accent-bright);  /* the accent as text, links, rings */
+    --accent-tint: var(--brand-accent-tint);    /* callout fill */
     --on-accent: #ffffff;
-    --red-text: #f87171;
-    --orange-text: #fb923c;
-    --blue-text: #60a5fa;
-    --focus: var(--phv2-accent-bright);
+    --info: #688cfc;
+    --red-text: #fd5973;
+    --orange-text: #f7a36b;
+    --blue-text: var(--brand-accent-bright);
+    --focus: var(--brand-accent-bright);
 
-    --radius-card: 1rem;      /* rounded-2xl: cards */
-    --radius-control: 0.5rem; /* rounded-lg: badges, nav items, icon buttons */
-    --radius-pill: 9999px;    /* rounded-full: buttons */
+    --radius-card: 1rem;        /* 16px: cards */
+    --radius-button: 0.625rem;  /* 10px: buttons, the brand kit's control radius */
+    --radius-control: 0.5rem;   /* badges, nav items, icon buttons */
+    --radius-pill: 9999px;      /* meters */
 }
 
 :root[data-theme="light"] {
@@ -173,25 +179,26 @@
     --page: #ffffff;
     --page-floor: none;
     --bar: #ffffff;
-    --surface: #f1f5f9;
-    --surface-2: #e2e8f0;
-    --surface-3: #cbd5e1;
+    --surface: #f1f2f4;
+    --surface-2: #e2e4e6;
+    --surface-3: #cbced1;
     --popover: #ffffff;
-    --hairline: #e2e8f0;
-    --track: #e2e8f0;
-    --text: #0f172a;
-    --text-nav: #334155;
-    --muted: #475569;
-    --faint: #64748b;
-    --accent: #1d4ed8;
-    --accent-hover: #1e40af;
-    --accent-text: #1d4ed8;
-    --accent-tint: rgb(29 78 216 / 0.1);
+    --hairline: #e2e4e6;
+    --track: #e2e4e6;
+    --text: #0b0c0e;
+    --text-nav: #414448;
+    --muted: #5b5e62;
+    --faint: #777b7f;
+    --accent: #3a5bff;
+    --accent-hover: #2449d8;
+    --accent-text: #2449d8;
+    --accent-tint: rgb(58 91 255 / 0.1);
     --on-accent: #ffffff;
-    --red-text: #b91c1c;
-    --orange-text: #c2410c;
-    --blue-text: #1d4ed8;
-    --focus: #1d4ed8;
+    --info: #3a5bff;
+    --red-text: #c81e43;
+    --orange-text: #b4530f;
+    --blue-text: #2449d8;
+    --focus: #3a5bff;
 }
 
 /* The site tokens as Tailwind colours, so a utility such as bg-surface or
@@ -253,7 +260,7 @@
         left: 1rem;
         z-index: 99;
         padding: .625rem 1rem;
-        border-radius: var(--radius-pill);
+        border-radius: var(--radius-button);
         background: var(--accent);
         color: var(--on-accent);
         text-decoration: none;
@@ -288,9 +295,13 @@
         letter-spacing: -.02em;
         white-space: nowrap;
     }
-    .brand img { width: 32px; height: 32px; border-radius: var(--radius-control); }
-    .brand em { color: var(--accent-text); font-style: normal; }
-    .brand .suffix { color: var(--faint); font-weight: 500; }
+    /* The brand kit's lockup (mark + outlined wordmark): the on-ink cut in
+       dark, the colour cut in light. Never retype the wordmark. */
+    .brand img { display: block; width: auto; height: 24px; }
+    .brand .logo-light { display: none; }
+    [data-theme="light"] .brand .logo-light { display: block; }
+    [data-theme="light"] .brand .logo-dark { display: none; }
+    .brand .suffix { padding-left: .75rem; border-left: 1px solid var(--surface-3); color: var(--muted); font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.25rem; }
 
     .nav-actions { display: flex; align-items: center; gap: .5rem; }
 
@@ -319,7 +330,7 @@
         justify-content: center;
         min-height: 2.75rem;
         padding: .5rem 1.25rem;
-        border-radius: var(--radius-pill);
+        border-radius: var(--radius-button);
         background: var(--surface-2);
         color: var(--text);
         text-decoration: none;

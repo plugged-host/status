@@ -1,3 +1,5 @@
 # Static-asset redirects (Cloudflare Workers assets). /data/* and /feed.xml are
 # answered by worker.js (the status monitor), not by assets.
 /rss  /feed.xml  301
+# The logo file before the brand kit (2026-11-28).
+/assets/plugged.host-96-v3.png  /assets/brand/plugged-96.png  301
