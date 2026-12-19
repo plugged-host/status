@@ -13,8 +13,8 @@
   <link rel="alternate" type="application/rss+xml" title="plugged.host incidents" href="/feed.xml">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/status.v6.css">
-  <script src="/assets/status.v8.js" defer></script>
+  <link rel="stylesheet" href="/assets/status.v7.css">
+  <script src="/assets/status.v9.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to status</a>
@@ -48,11 +48,33 @@
       <a class="overall-flag" href="#incidents" data-overall-flag hidden></a>
     </div>
 
-    <section class="section" aria-labelledby="services-title">
+    <div class="platform-bar">
+      <div class="segmented" role="group" aria-label="Filter by tier" data-platform-switch>
+        <button type="button" data-platform="all" aria-pressed="true">All<span class="count" data-count="all"></span></button>
+        <button type="button" data-platform="core" aria-pressed="false">Core nodes<span class="count" data-count="core"></span></button>
+        <button type="button" data-platform="edge" aria-pressed="false">Edge nodes<span class="count" data-count="edge"></span></button>
+        <button type="button" data-platform="atlas" aria-pressed="false">Atlas<span class="count" data-count="atlas"></span></button>
+      </div>
+      <span class="platform-bar-note" data-platform-note>Showing all platforms</span>
+    </div>
+
+    <section class="section" data-atlas-section aria-labelledby="atlas-title" hidden>
+      <div class="section-head">
+        <div>
+          <h2 id="atlas-title">Atlas availability</h2>
+          <p class="section-copy">Live availability for Atlas isolated environments and persistent storage.</p>
+        </div>
+        <span class="reporting" data-atlas-updated></span>
+      </div>
+      <div class="list" data-atlas-list></div>
+      <p class="atlas-note">Atlas runs isolated per-server environments with persistent storage, so it is tracked by availability rather than shared node capacity.</p>
+    </section>
+
+    <section class="section" data-services-section aria-labelledby="services-title">
       <div class="section-head">
         <div>
           <h2 id="services-title">Services</h2>
-          <p class="section-copy">Whether the website and the panel are reachable.</p>
+          <p class="section-copy">Whether the website, the panel, and Atlas are reachable.</p>
         </div>
       </div>
       <div class="list" data-components>
@@ -60,18 +82,18 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="resources-title">
+    <section class="section" data-resources-section aria-labelledby="resources-title">
       <div class="section-head">
         <div>
           <h2 id="resources-title">Combined resources</h2>
-          <p class="section-copy">Current usage across every node that reports to the status page.</p>
+          <p class="section-copy">Current usage across every reporting node in the selected view.</p>
         </div>
         <span class="reporting" data-reporting>0 of 0 nodes reporting</span>
       </div>
       <div class="resource-grid" data-global></div>
     </section>
 
-    <section class="section" aria-labelledby="nodes-title">
+    <section class="section" data-nodes-section aria-labelledby="nodes-title">
       <div class="section-head">
         <div>
           <h2 id="nodes-title">Nodes</h2>
@@ -81,7 +103,7 @@
       <div class="nodes" data-nodes><div class="empty">No node data has been published yet.</div></div>
     </section>
 
-    <section class="section" aria-labelledby="uptime-title">
+    <section class="section" data-uptime-section aria-labelledby="uptime-title">
       <div class="section-head">
         <div>
           <h2 id="uptime-title">Daily uptime</h2>

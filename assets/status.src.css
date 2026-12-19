@@ -556,6 +556,45 @@
     }
     .segmented button:hover,
     .segmented button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+    .segmented .count {
+        margin-left: .35rem;
+        color: var(--faint);
+        font-family: var(--font-mono);
+        font-size: .75rem;
+        font-variant-numeric: tabular-nums;
+    }
+    .segmented button[aria-pressed="true"] .count { color: var(--muted); }
+
+    .platform-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem 1rem;
+        margin-top: 1.25rem;
+    }
+    .platform-bar-note { color: var(--muted); font-size: .8125rem; }
+
+    .tier-pill {
+        padding: .125rem .45rem;
+        border-radius: var(--radius-control);
+        background: var(--surface-2);
+        color: var(--muted);
+        font-size: .6875rem;
+        font-weight: 600;
+        letter-spacing: .01em;
+    }
+    .tier-pill.tier-edge { color: var(--blue-text); }
+    .tier-pill.tier-core { color: var(--text-nav); }
+
+    .atlas-note {
+        margin-top: .75rem;
+        padding: 1rem 1.25rem;
+        border-radius: var(--radius-card);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: .875rem;
+    }
 
     .uptime-row { padding: 1rem 1.25rem; border-top: 1px solid var(--hairline); }
     .uptime-row:first-child { border-top: 0; }
