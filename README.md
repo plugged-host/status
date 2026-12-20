@@ -62,4 +62,4 @@ Please report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
 MIT, © noprofit.space, see [LICENSE](LICENSE). The plugged.host name and logo are not covered by
 the licence.
 
-Come say hi on [Discord](https://discord.gg/plugged-host-1502647500295635085).
+Come say hi on [Discord](https://discord.gg/zaleris).
